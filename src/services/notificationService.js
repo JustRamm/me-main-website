@@ -247,3 +247,63 @@ export const unsubscribeFromNotifications = (channel) => {
 		supabase.removeChannel(channel);
 	}
 };
+
+/**
+ * Current browser/PWA notification permission ('default' | 'granted' | 'denied' | 'unsupported').
+ */
+export const getSystemNotificationPermission = () => {
+	if (typeof window === "undefined" || !("Notification" in window)) {
+		return "unsupported";
+	}
+	return Notification.permission;
+};
+
+/**
+ * Request permission for native mobile/desktop OS notifications.
+ */
+export const requestSystemNotificationPermission = async () => {
+	if (typeof window === "undefined" || !("Notification" in window)) {
+		return "unsupported";
+	}
+	try {
+		return await Notification.requestPermission();
+	} catch {
+		return Notification.permission;
+	}
+};
+
+/**
+ * Display a native OS notification (Android notification shade / iOS PWA / Desktop)
+ * via the Service Worker when permission is granted.
+ */
+export const showSystemNotification = async ({
+	title = "Mind Empowered",
+	body = "",
+	url = "/notifications",
+	tag = "me-notification",
+}) => {
+	if (typeof window === "undefined" || !("Notification" in window)) return false;
+	if (Notification.permission !== "granted") return false;
+
+	const options = {
+		body,
+		icon: "/brand/icon-192.png",
+		badge: "/brand/icon-192.png",
+		tag,
+		data: { url },
+	};
+
+	try {
+		if ("serviceWorker" in navigator) {
+			const registration = await navigator.serviceWorker.ready;
+			if (registration?.showNotification) {
+				await registration.showNotification(title, options);
+				return true;
+			}
+		}
+		new Notification(title, options);
+		return true;
+	} catch {
+		return false;
+	}
+};

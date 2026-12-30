@@ -8,6 +8,7 @@ import {
   fetchUnreadCount,
   subscribeToNotifications,
   unsubscribeFromNotifications,
+  showSystemNotification,
 } from './services/notificationService';
 
 const NavLink = ({ item, scrollToSection, scrolled, isMobile = false }) => {
@@ -112,6 +113,19 @@ const Navbar = ({
                   newNotification.target === session.user.email
                 ) {
                   setUnreadCount((prev) => prev + 1);
+                  const projectId = newNotification.metadata?.parent_project_id;
+                  const eventId = newNotification.metadata?.event_id || newNotification.metadata?.eventID;
+                  const targetUrl = projectId
+                    ? `/project/${projectId}`
+                    : eventId
+                      ? `/event/${eventId}`
+                      : '/notifications';
+                  showSystemNotification({
+                    title: newNotification.title || 'Mind Empowered',
+                    body: newNotification.body || 'You have a new notification.',
+                    url: targetUrl,
+                    tag: `me-notif-${newNotification.id || Date.now()}`,
+                  });
                 }
               });
             } catch (realtimeErr) {

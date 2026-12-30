@@ -7,6 +7,9 @@ import {
   markAllAsRead,
   subscribeToNotifications,
   unsubscribeFromNotifications,
+  getSystemNotificationPermission,
+  requestSystemNotificationPermission,
+  showSystemNotification,
 } from "../services/notificationService";
 import { FaProjectDiagram } from "react-icons/fa";
 import Header from "../components/profile/Header";
@@ -157,6 +160,22 @@ const NotificationsPage = () => {
   const [activeFilter, setActiveFilter] = useState("all");
   const [expandedId, setExpandedId] = useState(null);
   const [markingAll, setMarkingAll] = useState(false);
+  const [notifPermission, setNotifPermission] = useState(() => getSystemNotificationPermission());
+
+  const handleEnableSystemNotifications = async () => {
+    const result = await requestSystemNotificationPermission();
+    setNotifPermission(result);
+    if (result === "granted") {
+      toast.success("Phone & browser alerts enabled!");
+      await showSystemNotification({
+        title: "Mind Empowered Alerts Enabled",
+        body: "You'll now receive event and community updates on this device.",
+        url: "/notifications",
+      });
+    } else if (result === "denied") {
+      toast.error("Notifications are blocked in your browser settings.");
+    }
+  };
 
   // ─── Load user & notifications ────────────────────────
   useEffect(() => {
@@ -323,6 +342,32 @@ const NotificationsPage = () => {
         <div className="w-full px-4 sm:px-6 lg:px-8 py-6">
           {/* ─── Premium Main Content Card ─────────────────── */}
           <div className="bg-white rounded-3xl p-6 md:p-8 shadow-lg flex flex-col gap-6 w-full">
+            {/* Enable Native OS Notifications Banner */}
+            {notifPermission === "default" && (
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-[#eadfce] bg-[#FAF7F2] px-4 py-3.5">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-[#ff7612]/15 text-[#ff7612] flex items-center justify-center shrink-0">
+                    <FaBell size={15} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-[#461711]">
+                      Get alerts on your phone&apos;s notification bar
+                    </p>
+                    <p className="text-xs text-[#6f544b]">
+                      Enable device notifications for upcoming events and announcements.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleEnableSystemNotifications}
+                  className="px-4 py-2 rounded-xl bg-[#ff7612] hover:bg-[#e45a00] text-white text-xs font-bold transition shadow-sm shrink-0"
+                >
+                  Enable Alerts
+                </button>
+              </div>
+            )}
+
             {/* Title Header Row */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-gray-100">
               <div className="flex items-center gap-4">

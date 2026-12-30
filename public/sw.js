@@ -65,3 +65,53 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+
+// Handle Web Push payloads (for background/closed-app push delivery)
+self.addEventListener("push", (event) => {
+  let payload = {
+    title: "Mind Empowered",
+    body: "You have a new notification.",
+    url: "/notifications",
+  };
+  try {
+    if (event.data) {
+      const data = event.data.json();
+      payload = { ...payload, ...data };
+    }
+  } catch {
+    if (event.data) payload.body = event.data.text();
+  }
+
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: "/brand/icon-192.png",
+      badge: "/brand/icon-192.png",
+      tag: payload.tag || "me-notification",
+      data: { url: payload.url || "/notifications" },
+    })
+  );
+});
+
+// Open or focus the PWA when the user taps a mobile/desktop notification
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const targetUrl = event.notification.data?.url || "/notifications";
+
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ("focus" in client) {
+          client.focus();
+          if ("navigate" in client) {
+            return client.navigate(targetUrl);
+          }
+          return client;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow(targetUrl);
+      }
+    })
+  );
+});
