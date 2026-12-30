@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { translations } from '../translations';
 import Reveal from './Reveal';
+import CountUpText from './CountUpText';
+import { renderWithHighlight } from './HighlightText';
 
 const ProgramModal = ({ program, language, onClose, onSponsorClick }) => {
   const isMl = language === 'ml';
@@ -175,6 +177,21 @@ const ProgramsSection = ({ language, onSponsorClick }) => {
       meta: isMl ? 'നേരിട്ടുള്ള പിന്തുണ' : 'Direct Student Support',
     },
     {
+      id: 'webinars',
+      tag: isMl ? 'പ്രതിവാര വെബിനാർ' : 'Weekly Webinars',
+      title: isMl ? 'സൗജന്യ ശനിയാഴ്ച വെബിനാറുകൾ' : 'Free Saturday Webinars',
+      subtitle: isMl ? 'എല്ലാ ശനിയാഴ്ചയും · വൈകിട്ട് 4:00 – 5:00 IST' : 'Every Saturday · 4:00 – 5:00 PM IST',
+      summary: isMl
+        ? 'ലോകമെമ്പാടുമുള്ള മാനസികാരോഗ്യ വിദഗ്ദ്ധരുമായി സ്വകാര്യത പൂർണ്ണമായും സംരക്ഷിച്ച് സംവദിക്കൂ — ക്യാമറയോ മൈക്കോ ഓൺ ചെയ്യേണ്ടതില്ല.'
+        : 'Connect anonymously with global mental health experts from home — no camera or mic required, 100% free for youth.',
+      description: translations.accordions[0].data[language],
+      meta: isMl ? 'സൗജന്യം & അജ്ഞാതം' : 'Free & Anonymous',
+      badges: isMl
+        ? ['ശനി 4–5 PM', '100% സൗജന്യം', 'സ്വകാര്യത']
+        : ['Sat 4–5 PM', '100% Free', 'Anonymous'],
+      isDarkCard: true,
+    },
+    {
       id: 'whoami',
       tag: isMl ? 'സ്വയം കണ്ടെത്തൽ' : 'Self-Discovery Series',
       title: translations.whoAmI.title[language],
@@ -210,7 +227,10 @@ const ProgramsSection = ({ language, onSponsorClick }) => {
           {isMl ? 'ഞങ്ങളുടെ പദ്ധതികൾ' : 'Our Programs'}
         </p>
         <h2 className={`${headingClass} text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#461711] tracking-[-0.02em] leading-[1.1]`}>
-          {isMl ? 'സംരംഭങ്ങളും പരിപാടികളും' : 'Flagship Initiatives & Programs'}
+          {renderWithHighlight(
+            isMl ? 'സംരംഭങ്ങളും പരിപാടികളും' : 'Flagship Initiatives & Programs',
+            ['Flagship Initiatives', 'സംരംഭങ്ങളും']
+          )}
         </h2>
         <p className={`${isMl ? 'font-ml' : ''} mt-4 text-base sm:text-lg text-[#6f544b] leading-relaxed`}>
           {isMl
@@ -256,8 +276,10 @@ const ProgramsSection = ({ language, onSponsorClick }) => {
               <div className="grid grid-cols-3 gap-3 mt-6 pt-6 border-t border-[#f0e7d8]">
                 {dhritiStats.map((s) => (
                   <div key={s.label}>
-                    <div className="text-sm sm:text-base font-bold text-[#461711] leading-tight">{s.value}</div>
-                    <div className="text-[10px] uppercase tracking-wider text-[#6f544b] mt-0.5">{s.label}</div>
+                    <div className={`text-sm sm:text-base font-bold text-[#461711] leading-tight ${isMl ? 'font-ml' : ''}`}>
+                      <CountUpText text={s.value} />
+                    </div>
+                    <div className={`text-[10px] uppercase tracking-wider text-[#6f544b] mt-0.5 ${isMl ? 'font-ml' : ''}`}>{s.label}</div>
                   </div>
                 ))}
               </div>
@@ -280,75 +302,154 @@ const ProgramsSection = ({ language, onSponsorClick }) => {
         </div>
       </Reveal>
 
-      {/* Unified 2x2 Programs Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {programs.map((program, idx) => (
-          <Reveal key={program.id} delay={idx * 70} className="h-full">
-            <article className="group me-card-interactive overflow-hidden flex flex-col h-full">
-              <button
-                type="button"
-                onClick={() => setSelectedProgram(program)}
-                className="relative aspect-[16/10] w-full overflow-hidden bg-[#f5efe2] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7612]"
-              >
-                <img
-                  src={program.image}
-                  alt={program.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                />
-                {program.video && (
-                  <span className="absolute inset-0 flex items-center justify-center bg-[#2f0f0b]/22 group-hover:bg-[#2f0f0b]/35 transition-colors duration-300">
-                    <span className="w-14 h-14 rounded-full bg-[#fdfbf5]/95 text-[#461711] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
-                      <svg className="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </span>
-                  </span>
-                )}
-                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#461711]/88 backdrop-blur-sm text-[#ffdb5b] text-[11px] font-semibold tracking-wide">
-                  {program.tag}
-                </span>
-              </button>
+      {/* Asymmetric Bento Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-6 gap-6">
+        {programs.map((program, idx) => {
+          const colSpan =
+            program.id === 'starlet'
+              ? 'md:col-span-4'
+              : 'md:col-span-2';
 
-              <div className="p-6 sm:p-7 flex flex-col flex-1">
-                <h3 className={`${headingClass} text-[22px] font-bold text-[#461711] leading-snug`}>
-                  {program.title}
-                </h3>
-                <p className={`${isMl ? 'font-ml' : ''} mt-2.5 text-sm text-[#5a4038] leading-relaxed line-clamp-3`}>
-                  {program.summary}
-                </p>
+          if (program.isDarkCard) {
+            return (
+              <Reveal key={program.id} delay={idx * 70} className={`${colSpan} h-full`}>
+                <article className="group me-bento-card h-full bg-gradient-to-br from-[#461711] via-[#3a120d] to-[#2f0f0b] text-[#fdfbf5] border border-[#ffdb5b]/25 p-6 sm:p-7 flex flex-col justify-between overflow-hidden">
+                  <div className="pointer-events-none absolute -top-12 -right-12 w-36 h-36 rounded-full bg-[#ff7612]/20 blur-2xl group-hover:bg-[#ffdb5b]/25 transition-colors duration-500" />
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ffdb5b]/15 border border-[#ffdb5b]/30 text-[#ffdb5b] text-[11px] font-bold tracking-wide">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#ffdb5b] animate-pulse" />
+                        {program.tag}
+                      </span>
+                      <span className="text-[11px] font-semibold text-[#fdfbf5]/70">IST</span>
+                    </div>
 
-                <div className="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0e7d8]">
-                  <span className="text-xs font-medium text-[#6f544b]">{program.meta}</span>
-                  <div className="flex items-center gap-3">
-                    {program.id === 'sponsor' && (
-                      <button
-                        type="button"
-                        onClick={onSponsorClick}
-                        className={`me-btn-primary px-4 py-1.5 text-xs ${isMl ? 'font-ml' : ''}`}
-                      >
-                        {translations.sponsor.button[language]}
-                      </button>
+                    <h3 className={`${headingClass} text-2xl font-bold text-white leading-snug`}>
+                      {program.title}
+                    </h3>
+                    <p className={`${isMl ? 'font-ml' : ''} mt-1.5 text-xs font-semibold text-[#ffdb5b]`}>
+                      {program.subtitle}
+                    </p>
+                    <p className={`${isMl ? 'font-ml' : ''} mt-3 text-sm text-[#fdfbf5]/85 leading-relaxed`}>
+                      {program.summary}
+                    </p>
+
+                    {program.badges && (
+                      <div className="flex flex-wrap gap-1.5 mt-5">
+                        {program.badges.map((badge) => (
+                          <span
+                            key={badge}
+                            className="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-[#fdfbf5]"
+                          >
+                            {badge}
+                          </span>
+                        ))}
+                      </div>
                     )}
+                  </div>
+
+                  <div className="relative z-10 mt-6 pt-4 border-t border-white/15 flex items-center justify-between">
+                    <span className="text-xs font-medium text-[#ffdb5b]">{program.meta}</span>
                     <button
                       type="button"
                       onClick={() => setSelectedProgram(program)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#461711] group-hover:text-[#ff7612] transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-[#ffdb5b] transition-colors"
                     >
-                      {program.video
-                        ? (isMl ? 'വീഡിയോ കാണുക' : 'Watch & learn')
-                        : (isMl ? 'കൂടുതലറിയുക' : 'Learn more')}
+                      {isMl ? 'കൂടുതലറിയുക' : 'Learn more'}
                       <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                       </svg>
                     </button>
                   </div>
+                </article>
+              </Reveal>
+            );
+          }
+
+          return (
+            <Reveal key={program.id} delay={idx * 70} className={`${colSpan} h-full`}>
+              <article className="group me-bento-card bg-white border border-[#eadfce] hover:border-[#ff7612]/45 overflow-hidden flex flex-col h-full">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProgram(program)}
+                  className={`relative ${
+                    program.id === 'starlet' ? 'aspect-[16/9]' : 'aspect-[16/10]'
+                  } w-full overflow-hidden bg-[#f5efe2] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ff7612]`}
+                >
+                  <img
+                    src={program.image}
+                    alt={program.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                  />
+                  {program.video && (
+                    <span className="absolute inset-0 flex items-center justify-center bg-[#2f0f0b]/22 group-hover:bg-[#2f0f0b]/35 transition-colors duration-300">
+                      <span className="w-14 h-14 rounded-full bg-[#fdfbf5]/95 text-[#461711] flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-110">
+                        <svg className="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </span>
+                    </span>
+                  )}
+                  <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#461711]/88 backdrop-blur-sm text-[#ffdb5b] text-[11px] font-semibold tracking-wide">
+                    {program.tag}
+                  </span>
+                </button>
+
+                <div className="p-6 sm:p-7 flex flex-col flex-1">
+                  <h3 className={`${headingClass} text-[21px] sm:text-[22px] font-bold text-[#461711] leading-snug`}>
+                    {program.title}
+                  </h3>
+                  <p className={`${isMl ? 'font-ml' : ''} mt-2.5 text-sm text-[#5a4038] leading-relaxed line-clamp-3`}>
+                    {program.summary}
+                  </p>
+
+                  {program.id === 'starlet' && (
+                    <div className="flex flex-wrap gap-2 mt-4">
+                      <span className="px-3 py-1 rounded-full bg-[#f5efe2] border border-[#eadfce] text-xs font-bold text-[#461711]">
+                        <CountUpText text={translations.starletHighlight.stats.participants[language]} />
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-[#f5efe2] border border-[#eadfce] text-xs font-bold text-[#ff7612]">
+                        <CountUpText text={translations.starletHighlight.stats.projects[language]} />
+                      </span>
+                      <span className="px-3 py-1 rounded-full bg-[#f5efe2] border border-[#eadfce] text-xs font-bold text-[#461711]">
+                        {translations.starletHighlight.stats.innovation[language]}
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#f0e7d8]">
+                    <span className="text-xs font-medium text-[#6f544b]">{program.meta}</span>
+                    <div className="flex items-center gap-3">
+                      {program.id === 'sponsor' && (
+                        <button
+                          type="button"
+                          onClick={onSponsorClick}
+                          className={`me-btn-primary px-4 py-1.5 text-xs ${isMl ? 'font-ml' : ''}`}
+                        >
+                          {translations.sponsor.button[language]}
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProgram(program)}
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#461711] group-hover:text-[#ff7612] transition-colors"
+                      >
+                        {program.video
+                          ? (isMl ? 'വീഡിയോ കാണുക' : 'Watch & learn')
+                          : (isMl ? 'കൂടുതലറിയുക' : 'Learn more')}
+                        <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </Reveal>
-        ))}
+              </article>
+            </Reveal>
+          );
+        })}
       </div>
 
       {selectedProgram && (

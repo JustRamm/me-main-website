@@ -15,6 +15,7 @@ import {
 import { AdminStatsSkeleton, AdminTableSkeleton } from "../../components/adminDashboard/AdminSkeletons";
 import ConfirmModal from "../../components/adminDashboard/ConfirmModal";
 import AdminFilterMenu from "../../components/adminDashboard/AdminFilterMenu";
+import MascotEmptyState from "../../components/MascotEmptyState";
 import toast from "react-hot-toast";
 import { logActivity } from "../../services/activityLog";
 
@@ -632,10 +633,11 @@ const Events = () => {
       )}
 
       {!loading && filteredEvents.length === 0 && (
-        <div className="bg-white rounded-xl p-12 text-center border border-gray-200 mt-5">
-          <p className="text-gray-500">
-            No {filter !== "All" ? filter.toLowerCase() + " " : ""}events found
-          </p>
+        <div className="bg-white rounded-xl border border-gray-200 mt-5">
+          <MascotEmptyState
+            title={`No ${filter !== "All" ? filter.toLowerCase() + " " : ""}events found`}
+            subtitle="Try adjusting your filters or create a new event."
+          />
         </div>
       )}
 

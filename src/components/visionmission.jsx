@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { translations } from "../translations";
 import Reveal from "./Reveal";
+import { renderWithHighlight } from "./HighlightText";
 
 const AnimatedStat = ({ target, suffix = "", formatComma = false }) => {
   const [count, setCount] = useState(0);
@@ -108,7 +109,7 @@ const VisionMission = ({ language }) => {
           {isMl ? 'ഞങ്ങളെക്കുറിച്ച്' : 'About & Impact'}
         </p>
         <h2 className={`${headingClass} text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#461711] tracking-[-0.02em] leading-[1.1]`}>
-          {translations.visionMission.title[language]}
+          {renderWithHighlight(translations.visionMission.title[language], ["Vision & Mission", "കാഴ്ചപ്പാടും ദൗത്യവും"])}
         </h2>
         <p className={`${isMl ? 'font-ml' : ''} mt-4 text-base sm:text-lg text-[#6f544b] leading-relaxed`}>
           {translations.visionMission.subtitle[language]}
@@ -152,7 +153,7 @@ const VisionMission = ({ language }) => {
                   </h3>
                 </div>
                 <p className={`${isMl ? 'font-ml' : ''} text-[#5a4038] text-base sm:text-[17px] leading-relaxed`}>
-                  {card.text}
+                  {renderWithHighlight(card.text, ["Emotional Resilience", "Awareness, Education, Advocacy", "വൈകാരികമായ പ്രതിരോധശേഷി"], "brush")}
                 </p>
               </div>
             </div>
@@ -189,7 +190,7 @@ const VisionMission = ({ language }) => {
                   </span>
                 </div>
                 <h4 className={`${headingClass} text-xl font-bold text-[#461711] mb-2`}>
-                  {pillar.title}
+                  {renderWithHighlight(pillar.title, ["Self Awareness", "Self Expression", "Self Sufficiency", "സ്വയം അവബോധം", "സ്വയം പ്രകാശനം", "സ്വയം പര്യാപ്തത"])}
                 </h4>
                 <p className={`${isMl ? 'font-ml' : ''} text-sm text-[#6f544b] mb-6 leading-relaxed`}>
                   {pillar.text}

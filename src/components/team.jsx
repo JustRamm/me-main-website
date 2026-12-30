@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from 'react';
 import ReactDOM from 'react-dom';
 import { translations } from '../translations';
 import Reveal from './Reveal';
+import CountUpText from './CountUpText';
+import { renderWithHighlight } from './HighlightText';
 
 const coachFilenames = [
     "Akhil T S, Kerala.jpeg", "Angana Mukherjee Sharma, Mumbai.jpeg", "Anoop Krishnan, Canada.jpeg",
@@ -215,7 +217,7 @@ const Team = ({ language }) => {
                     {isMl ? 'നേതൃത്വം' : 'People & Leadership'}
                 </p>
                 <h2 className={`${headingClass} text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#461711] tracking-[-0.02em] leading-[1.1]`}>
-                    {translations.team.title[language]}
+                    {renderWithHighlight(translations.team.title[language], ['Our Team', 'ഞങ്ങളുടെ ടീമിനെ'])}
                 </h2>
                 <p className={`${isMl ? 'font-ml' : ''} mt-4 text-base sm:text-lg text-[#6f544b] leading-relaxed`}>
                     {translations.team.subtitle[language]}
@@ -269,11 +271,13 @@ const Team = ({ language }) => {
                     <button
                         type="button"
                         onClick={() => setShowAllCoaches(true)}
-                        className="me-btn-outline self-start sm:self-auto px-5 py-2.5 text-sm whitespace-nowrap"
+                        className={`me-btn-outline self-start sm:self-auto px-5 py-2.5 text-sm whitespace-nowrap ${isMl ? 'font-ml' : ''}`}
                     >
-                        {isMl
-                            ? `എല്ലാ ${allCoaches.length} പരിശീലകരും`
-                            : `View all ${allCoaches.length} coaches`}
+                        {isMl ? (
+                            <>എല്ലാ <CountUpText text={String(allCoaches.length)} /> പരിശീലകരും</>
+                        ) : (
+                            <>View all <CountUpText text={String(allCoaches.length)} /> coaches</>
+                        )}
                     </button>
                 </div>
 

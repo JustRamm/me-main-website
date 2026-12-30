@@ -1,0 +1,26 @@
+{
+  "name": "Mind Empowered",
+  "short_name": "ME",
+  "description": "Illuminating minds, transforming lives. Mental health awareness, free webinars, events, and youth empowerment.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#fdfbf5",
+  "theme_color": "#461711",
+  "categories": ["health", "education", "social"],
+  "icons": [
+    {
+      "src": "/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

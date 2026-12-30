@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
 import { translations } from "../translations";
 import Reveal from "./Reveal";
+import { renderWithHighlight } from "./HighlightText";
 
 const FAQ = ({ language, onContactClick }) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -30,7 +31,7 @@ const FAQ = ({ language, onContactClick }) => {
           {isMl ? "സഹായ കേന്ദ്രം" : "Support Center"}
         </p>
         <h2 className={`${headingClass} text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#461711] tracking-[-0.02em] leading-[1.12]`}>
-          {translations.faq.title[language]}
+          {renderWithHighlight(translations.faq.title[language], ["Questions", "പതിവുചോദ്യങ്ങൾ"])}
         </h2>
         <p className={`${isMl ? "font-ml" : ""} mt-4 text-base text-[#6f544b] leading-relaxed`}>
           {translations.faq.subtitle[language]}

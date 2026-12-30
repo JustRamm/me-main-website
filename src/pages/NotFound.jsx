@@ -31,7 +31,19 @@ const NotFound = () => {
       {/* Foreground Content */}
       <div className="relative z-10 w-full max-w-4xl px-6 text-center flex flex-col items-center mt-12 md:mt-0 animate-fade-in">
         
-        <h1 className="text-[100px] md:text-[160px] lg:text-[200px] font-black text-white leading-none mb-2 md:mb-0 drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)] select-none opacity-90">
+        <div className="flex flex-col items-center mb-2">
+          <div className="px-3.5 py-1 rounded-full bg-[#ffdb5b] text-[#461711] text-xs font-bold shadow-lg mb-2">
+            👋 Hey! Let&apos;s get you back home
+          </div>
+          <img
+            src="/brand/person.svg"
+            alt="Mind Empowered Mascot"
+            className="w-24 h-24 md:w-32 md:h-32 object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)] select-none"
+            draggable={false}
+          />
+        </div>
+
+        <h1 className="text-[92px] md:text-[148px] lg:text-[180px] font-black text-white leading-none mb-2 md:mb-0 drop-shadow-[0_15px_30px_rgba(0,0,0,0.6)] select-none opacity-90">
           404
         </h1>
         

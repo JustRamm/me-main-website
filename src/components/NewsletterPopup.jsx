@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { FaEnvelopeOpenText, FaTimes, FaExternalLinkAlt } from "react-icons/fa";
 import { supabase } from "../services/supabase-client";
+import MascotEmptyState from "./MascotEmptyState";
 
 const NewsletterPopup = ({ scrolled }) => {
 	const [isOpen, setIsOpen] = useState(false);
@@ -217,9 +218,10 @@ const NewsletterPopup = ({ scrolled }) => {
 
 							</>
 						) : (
-							<div className="text-center py-6">
-								<p className="text-sm font-semibold text-gray-500">No newsletter found for the selected month and year.</p>
-							</div>
+							<MascotEmptyState
+								compact
+								title="No newsletter found for the selected month and year."
+							/>
 						)}
 					</div>
 				</div>,

@@ -55,8 +55,32 @@
   }
 
   ::selection {
-    background-color: rgba(255, 219, 91, 0.45);
+    background-color: rgba(255, 219, 91, 0.55);
     color: var(--me-espresso);
+  }
+
+  /* Subtle warm custom scrollbars for inner scrollable panels */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #decbb3 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #decbb3;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--me-orange);
   }
 }
 
@@ -66,7 +90,19 @@
 }
 
 .font-ml {
-  font-family: 'Manjari', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Noto Sans Malayalam', 'Manjari', 'Plus Jakarta Sans', sans-serif;
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+}
+
+h1.font-ml,
+h2.font-ml,
+h3.font-ml,
+h4.font-ml,
+.font-ml-display {
+  font-family: 'Manjari', 'Noto Sans Malayalam', Georgia, serif;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
 }
 
 /* ── Unified Card System ───────────────────────────────── */
@@ -102,6 +138,28 @@
 
 .me-card-interactive:active {
   transform: translateY(-1px);
+}
+
+.me-bento-card {
+  position: relative;
+  border-radius: var(--me-radius-card);
+  box-shadow: var(--me-shadow-rest);
+  transition:
+    transform 380ms var(--me-ease),
+    box-shadow 380ms var(--me-ease),
+    border-color 320ms var(--me-ease);
+  will-change: transform;
+}
+
+.me-bento-card:hover {
+  transform: translateY(-5px) rotate(0.35deg);
+  box-shadow:
+    0 12px 32px -12px rgba(255, 118, 18, 0.25),
+    0 24px 48px -20px rgba(70, 23, 17, 0.22);
+}
+
+.reduced-motion .me-bento-card:hover {
+  transform: none;
 }
 
 /* ── Unified Button System ─────────────────────────────── */

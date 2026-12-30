@@ -1,5 +1,6 @@
 import { translations } from "../translations";
 import Reveal from "./Reveal";
+import { renderWithHighlight } from "./HighlightText";
 
 const Story = ({ language }) => {
     const isMl = language === 'ml';
@@ -12,7 +13,7 @@ const Story = ({ language }) => {
                     {isMl ? 'ഞങ്ങളുടെ യാത്ര' : 'Our Origin'}
                 </p>
                 <h2 className={`${headingClass} text-3xl sm:text-4xl lg:text-[46px] font-bold text-[#461711] tracking-[-0.02em] leading-[1.1]`}>
-                    {translations.story.title[language]}
+                    {renderWithHighlight(translations.story.title[language], ["Our Story", "ഞങ്ങളുടെ കഥ"])}
                 </h2>
                 <p className={`${isMl ? 'font-ml' : ''} mt-4 text-base sm:text-lg text-[#6f544b] leading-relaxed`}>
                     {translations.story.subtitle[language]}
@@ -69,7 +70,7 @@ const Story = ({ language }) => {
 
                     <blockquote className="mt-8 me-card border-l-4 border-l-[#ff7612] bg-[#f5efe2] px-7 py-7 sm:px-8 sm:py-8">
                         <p className={`${headingClass} text-xl sm:text-[26px] font-semibold text-[#461711] italic leading-[1.3]`}>
-                            {translations.story.quote[language]}
+                            {renderWithHighlight(translations.story.quote[language], ["Mental Health", "മാനസികാരോഗ്യത്തെക്കുറിച്ച്"], "brush")}
                         </p>
                         <footer className="mt-4 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[#ff7612]">
                             <span className="w-6 h-[2px] bg-[#ff7612] rounded-full" />

@@ -17,6 +17,7 @@ import { AdminNewsletterSkeleton } from "../../components/adminDashboard/AdminSk
 import ConfirmModal from "../../components/adminDashboard/ConfirmModal";
 import { Toaster, toast } from "react-hot-toast";
 import { logActivity } from "../../services/activityLog";
+import MascotEmptyState from "../../components/MascotEmptyState";
 import { sendNotification } from "../../services/notificationService";
 
 const MONTHS = [
@@ -422,10 +423,10 @@ const Newsletter = () => {
 
               <div className="space-y-4">
                 {newsletters.length === 0 ? (
-                  <div className="text-center py-12">
-                    <FaImage className="mx-auto text-5xl text-gray-300 mb-4" />
-                    <p className="text-gray-500">No newsletters uploaded yet</p>
-                  </div>
+                  <MascotEmptyState
+                    title="No newsletters uploaded yet"
+                    subtitle="Upload your first newsletter image on the left."
+                  />
                 ) : (
                   newsletters.map((item) => (
                     <div

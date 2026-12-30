@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { translations } from '../translations';
+import CountUpText from './CountUpText';
 
 const EventHighlight = ({ language }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -201,7 +202,9 @@ const EventHighlight = ({ language }) => {
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
                                     {current.stats.map((stat, idx) => (
                                         <div key={idx} className={`${current.theme.bg} p-4 rounded-2xl border ${current.theme.border} text-center`}>
-                                            <div className={`${current.theme.text} font-bold text-lg mb-1`}>{stat.value}</div>
+                                            <div className={`${current.theme.text} font-bold text-lg mb-1 ${language === 'ml' ? 'font-ml' : ''}`}>
+                                                <CountUpText text={stat.value} />
+                                            </div>
                                             <div className="text-[10px] uppercase tracking-widest text-[#461711]/60 font-bold">{stat.label}</div>
                                         </div>
                                     ))}

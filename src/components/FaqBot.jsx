@@ -160,13 +160,25 @@ const FaqBot = ({ isOpen, onOpen, onClose, language, reducedMotion = false }) =>
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, reducedMotion]);
 
-  // Outside click / touch closes chat box, waves, then slides mascot under website
+  // Outside click / touch closes chat box (with wave) OR tucks peeking mascot back under the website
   useEffect(() => {
-    if (stage !== "open") return;
+    const currentlyPeeking = stage.startsWith("peek");
+    if (stage !== "open" && !currentlyPeeking) return;
 
     const handleOutsidePointer = (e) => {
       if (containerRef.current && !containerRef.current.contains(e.target)) {
-        startFarewellExit();
+        if (currentlyPeeking) {
+          clearFarewellTimers();
+          if (reducedMotion) {
+            setStage("hidden");
+          } else {
+            setStage("exiting");
+            const hideTimer = setTimeout(() => setStage("hidden"), 550);
+            farewellTimersRef.current = [hideTimer];
+          }
+        } else {
+          startFarewellExit();
+        }
       }
     };
 

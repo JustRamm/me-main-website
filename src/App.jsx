@@ -54,7 +54,7 @@ const ProjectDetailsPage = lazy(() => import("./pages/ProjectDetailsPage"));
 
 const RouteFallback = () => (
   <div className="flex items-center justify-center min-h-screen bg-[#fdfbf5]">
-    <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-[#ff7612]" />
+    <div className="animate-spin rounded-full h-10 w-10 border-2 border-[#ff7612] border-t-transparent" />
   </div>
 );
 
@@ -385,14 +385,22 @@ function HomePage() {
           {/* 5. People, Voices & Moments */}
           <section ref={teamRef} className="me-section-band bg-[#f5efe2] py-20 lg:py-24 px-5 sm:px-8 lg:px-12 xl:px-16">
             <SectionDoodles variant="community" />
-            <div className="relative z-10 space-y-20 lg:space-y-24">
+            <div className="relative z-10 space-y-16 lg:space-y-20">
               <Team language={language} />
-              <div className="w-full border-t border-[#eadfce] pt-16 lg:pt-20">
-                <Testimonials language={language} />
+              <div aria-hidden="true" className="w-full overflow-hidden leading-none opacity-80">
+                <svg className="w-full h-5 sm:h-7 text-[#fdfbf5]" viewBox="0 0 1440 36" preserveAspectRatio="none">
+                  <path fill="currentColor" d="M0,18 C360,36 1080,0 1440,18 L1440,36 L0,36 Z" opacity="0.55" />
+                  <path fill="none" stroke="#decbb3" strokeWidth="1.5" d="M0,18 C360,36 1080,0 1440,18" />
+                </svg>
               </div>
-              <div className="w-full border-t border-[#eadfce] pt-16 lg:pt-20">
-                <Photogallery language={language} />
+              <Testimonials language={language} />
+              <div aria-hidden="true" className="w-full overflow-hidden leading-none opacity-80">
+                <svg className="w-full h-5 sm:h-7 text-[#fdfbf5]" viewBox="0 0 1440 36" preserveAspectRatio="none">
+                  <path fill="currentColor" d="M0,18 C420,0 1020,36 1440,18 L1440,36 L0,36 Z" opacity="0.55" />
+                  <path fill="none" stroke="#decbb3" strokeWidth="1.5" d="M0,18 C420,0 1020,36 1440,18" />
+                </svg>
               </div>
+              <Photogallery language={language} />
             </div>
           </section>
 
@@ -424,6 +432,13 @@ function HomePage() {
               <Contact language={language} siteSettings={siteSettings} />
             </div>
           </section>
+
+          {/* Soft organic wave into Footer */}
+          <div aria-hidden="true" className="bg-[#f5efe2] leading-none">
+            <svg className="w-full h-7 sm:h-10 text-[#461711] block" viewBox="0 0 1440 48" preserveAspectRatio="none">
+              <path fill="currentColor" d="M0,20 C400,52 1040,-4 1440,26 L1440,48 L0,48 Z" />
+            </svg>
+          </div>
         </main>
 
         {/* Grounded Espresso Footer */}

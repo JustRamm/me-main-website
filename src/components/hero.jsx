@@ -1,4 +1,5 @@
 import { translations } from "../translations";
+import CountUpText from "./CountUpText";
 
 const Hero = ({ language, openDonateModal, openVolunteerModal, onExplore }) => {
     const isMl = language === 'ml';
@@ -81,9 +82,9 @@ const Hero = ({ language, openDonateModal, openVolunteerModal, onExplore }) => {
                     ).map((pill) => (
                         <span
                             key={pill}
-                            className="px-3.5 py-1.5 rounded-full bg-[#fdfbf5]/88 backdrop-blur-sm border border-[#eadfce] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff7612]/50 hover:shadow-md"
+                            className={`px-3.5 py-1.5 rounded-full bg-[#fdfbf5]/88 backdrop-blur-sm border border-[#eadfce] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#ff7612]/50 hover:shadow-md ${isMl ? 'font-ml' : ''}`}
                         >
-                            {pill}
+                            <CountUpText text={pill} />
                         </span>
                     ))}
                 </div>
