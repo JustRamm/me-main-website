@@ -44,6 +44,8 @@ const Navbar = ({
   const [dashboardPath, setDashboardPath] = React.useState(null);
   const [profileUser, setProfileUser] = React.useState(null);
   const [profileRole, setProfileRole] = React.useState(null);
+  const [profilePhoto, setProfilePhoto] = React.useState(null);
+  const [dbProfileName, setDbProfileName] = React.useState(null);
   const [isProfilePopupOpen, setIsProfilePopupOpen] = React.useState(false);
   const [unreadCount, setUnreadCount] = React.useState(0);
   const [authLoading, setAuthLoading] = React.useState(true);
@@ -82,6 +84,8 @@ const Navbar = ({
             setDashboardPath(null);
             setProfileUser(null);
             setProfileRole(null);
+            setProfilePhoto(null);
+            setDbProfileName(null);
             setIsProfilePopupOpen(false);
             setUnreadCount(0);
           }
@@ -95,6 +99,23 @@ const Navbar = ({
           setDashboardPath(nextPath);
           setProfileUser(session.user);
           setProfileRole(role);
+
+          if (session.user.email) {
+            supabase
+              .schema('me_dataspace')
+              .from('users')
+              .select('photo, firstName, lastName')
+              .eq('emailID', session.user.email)
+              .maybeSingle()
+              .then(({ data: dbUser }) => {
+                if (mounted && checkId === currentCheckId && dbUser) {
+                  setProfilePhoto(dbUser.photo || null);
+                  const full = [dbUser.firstName, dbUser.lastName].filter(Boolean).join(' ').trim();
+                  if (full) setDbProfileName(full);
+                }
+              })
+              .catch(() => {});
+          }
 
           if (role === 'VOLUNTEER' && session.user.email) {
             fetchUnreadCount(session.user.email)
@@ -196,10 +217,13 @@ const Navbar = ({
     setDashboardPath(null);
     setProfileUser(null);
     setProfileRole(null);
+    setProfilePhoto(null);
+    setDbProfileName(null);
     navigate('/', { replace: true });
   };
 
   const profileName =
+    dbProfileName ||
     profileUser?.user_metadata?.full_name ||
     profileUser?.user_metadata?.name ||
     profileUser?.user_metadata?.display_name ||
@@ -355,13 +379,22 @@ const Navbar = ({
                 ref={profileButtonRef}
                 onClick={() => navigate(dashboardPath || '/signin')}
                 aria-label="Open profile menu"
-                className={`flex h-9 w-9 items-center justify-center rounded-full text-xs font-bold transition-colors ${
+                className={`flex h-9 w-9 items-center justify-center rounded-full overflow-hidden text-xs font-bold transition-colors ${
                   scrolled
-                    ? 'bg-[#461711] text-white hover:bg-[#ff7612]'
-                    : 'bg-[#ffdb5b] text-[#461711] hover:bg-white'
+                    ? 'bg-[#461711] text-white hover:ring-2 hover:ring-[#ff7612]'
+                    : 'bg-[#ffdb5b] text-[#461711] hover:ring-2 hover:ring-white'
                 }`}
               >
-                {profileInitials}
+                {profilePhoto ? (
+                  <img
+                    src={profilePhoto}
+                    alt={profileName}
+                    onError={() => setProfilePhoto(null)}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  profileInitials
+                )}
               </button>
 
               {isProfilePopupOpen && (
@@ -371,8 +404,17 @@ const Navbar = ({
                 >
                   <div className="bg-[#461711] px-5 py-4 text-white">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#ff7612] text-sm font-bold text-white">
-                        {profileInitials}
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full overflow-hidden bg-[#ff7612] text-sm font-bold text-white shrink-0">
+                        {profilePhoto ? (
+                          <img
+                            src={profilePhoto}
+                            alt={profileName}
+                            onError={() => setProfilePhoto(null)}
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          profileInitials
+                        )}
                       </div>
                       <div className="min-w-0">
                         <p className="truncate text-sm font-bold">{profileName}</p>
