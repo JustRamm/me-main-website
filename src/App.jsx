@@ -792,25 +792,31 @@ function GlobalAudio() {
     if (!audioEl) return;
     audioEl.muted = !soundEnabled;
 
-    const handleFirstInteraction = () => {
-      audioEl.play().catch(() => {});
+    const cleanupListeners = () => {
+      window.removeEventListener('pointerdown', handleFirstInteraction, true);
       window.removeEventListener('click', handleFirstInteraction, true);
       window.removeEventListener('keydown', handleFirstInteraction, true);
-      window.removeEventListener('touchstart', handleFirstInteraction, true);
+      window.removeEventListener('touchend', handleFirstInteraction, true);
+    };
+
+    const handleFirstInteraction = () => {
+      if (!soundEnabled) return;
+      audioEl.muted = false;
+      audioEl.play().then(cleanupListeners).catch(() => {});
     };
 
     if (soundEnabled) {
-      audioEl.play().catch(() => {});
-      window.addEventListener('click', handleFirstInteraction, true);
-      window.addEventListener('keydown', handleFirstInteraction, true);
-      window.addEventListener('touchstart', handleFirstInteraction, true);
+      audioEl.play().then(cleanupListeners).catch(() => {
+        window.addEventListener('pointerdown', handleFirstInteraction, true);
+        window.addEventListener('click', handleFirstInteraction, true);
+        window.addEventListener('keydown', handleFirstInteraction, true);
+        window.addEventListener('touchend', handleFirstInteraction, true);
+      });
+    } else {
+      audioEl.pause();
     }
 
-    return () => {
-      window.removeEventListener('click', handleFirstInteraction, true);
-      window.removeEventListener('keydown', handleFirstInteraction, true);
-      window.removeEventListener('touchstart', handleFirstInteraction, true);
-    };
+    return cleanupListeners;
   }, [soundEnabled]);
 
   useEffect(() => {
