@@ -247,6 +247,25 @@ function buildKnowledgeDocs(liveData, lang = "en") {
       `You can switch between English and Malayalam (മലയാളം) anytime by clicking the "ML" / "EN" button in the top-right area of the navigation bar.`,
   });
 
+  // 7e. Myth vs Fact QPR Mini Game
+  docs.push({
+    id: "myth_vs_fact",
+    keywords: [
+      "myth", "fact", "game", "mini", "qpr", "play", "quiz", "suicide", "prevention",
+    ],
+    title: "Myth or Fact? | QPR Mini Game",
+    answer:
+      `You can play our interactive "Myth or Fact? | QPR Mini Game" right inside the Mind Empowered website!\n\n` +
+      `Click the gamepad icon in the top navigation bar (or the "Play Mini Game" banner in the Programs section) to launch it, or open it directly below.`,
+    links: [
+      {
+        label: "Open Myth or Fact? Game",
+        href: "https://myth-vs-fact.vercel.app/",
+        external: true,
+      },
+    ],
+  });
+
   // 8. Live Events from Supabase
   const now = new Date();
   const upcomingEvents = (liveData?.events || []).filter(
@@ -395,6 +414,7 @@ export function answerQuestion(query, liveData, language = "en") {
 
   // Direct intent boosts
   const intentBoosts = [
+    { pattern: /\b(myth|fact|qpr|game|mini game|play)\b/i, id: "myth_vs_fact", boost: 7 },
     { pattern: /\b(music|sound|audio|mute|song|volume|turn off.*music|stop.*music)\b/i, id: "music", boost: 8 },
     { pattern: /\b(accessibility|accessible|font size|high contrast|reduced motion|dyslexia|big cursor|hide images|highlight links|line height|letter spacing|word spacing|content scale)\b/i, id: "accessibility", boost: 7 },
     { pattern: /\b(language|malayalam|english|translate)\b/i, id: "language", boost: 6 },

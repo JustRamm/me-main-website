@@ -133,7 +133,7 @@ const ProgramModal = ({ program, language, onClose, onSponsorClick }) => {
   );
 };
 
-const ProgramsSection = ({ language, onSponsorClick }) => {
+const ProgramsSection = ({ language, onSponsorClick, onOpenGame }) => {
   const [selectedProgram, setSelectedProgram] = useState(null);
   const isMl = language === 'ml';
   const headingClass = isMl ? 'font-ml' : 'font-display';
@@ -451,6 +451,50 @@ const ProgramsSection = ({ language, onSponsorClick }) => {
           );
         })}
       </div>
+
+      {/* Interactive QPR Mini Game Showcase Banner */}
+      {onOpenGame && (
+        <Reveal delay={120} className="mt-6">
+          <div className="group me-bento-card relative overflow-hidden bg-gradient-to-r from-[#461711] via-[#3a120d] to-[#2f0f0b] text-[#fdfbf5] border border-[#ffdb5b]/25 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 rounded-full bg-[#ff7612]/20 blur-2xl group-hover:bg-[#ffdb5b]/25 transition-colors duration-500" />
+            <div className="relative z-10 flex items-start sm:items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-[#ff7612] text-white flex items-center justify-center shrink-0 shadow-lg ring-2 ring-[#ffdb5b]/35">
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 11h4m-2-2v4m7-1h.01M17 10h.01M7.5 6h9A4.5 4.5 0 0121 10.5v2.2a5.3 5.3 0 01-4.8 5.27 2.5 2.5 0 01-2.37-1.45L13 15h-2l-.83 1.52A2.5 2.5 0 017.8 17.97 5.3 5.3 0 013 12.7V10.5A4.5 4.5 0 017.5 6z" />
+                </svg>
+              </div>
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-1">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#ffdb5b] text-[#461711] text-[10px] font-extrabold uppercase tracking-[0.16em]">
+                    {isMl ? 'മിനി ഗെയിം' : 'Interactive Mini Game'}
+                  </span>
+                  <span className="text-xs font-semibold text-[#ffdb5b]">
+                    {isMl ? 'QPR ബോധവൽക്കരണം' : 'QPR Suicide Prevention'}
+                  </span>
+                </div>
+                <h3 className={`${headingClass} text-xl sm:text-2xl font-bold text-white`}>
+                  {isMl ? 'മിത്ത് അല്ലെങ്കിൽ സത്യം? (Myth or Fact?)' : 'Myth or Fact? — Test Your Mental Health Awareness'}
+                </h3>
+                <p className={`${isMl ? 'font-ml' : ''} text-xs sm:text-sm text-[#fdfbf5]/80 mt-1 max-w-2xl`}>
+                  {isMl
+                    ? 'മാനസികാരോഗ്യത്തെക്കുറിച്ചുള്ള തെറ്റിദ്ധാരണകൾ മാറ്റാൻ ഈ ചെറിയ ഗെയിം കളിക്കൂ.'
+                    : 'Bust common mental health myths in a quick, interactive QPR mini game right here on the website.'}
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={onOpenGame}
+              className={`relative z-10 me-btn-primary px-6 py-3 text-sm whitespace-nowrap shrink-0 ${isMl ? 'font-ml' : ''}`}
+            >
+              {isMl ? 'ഇപ്പോൾ കളിക്കൂ' : 'Play Mini Game'}
+              <svg className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </Reveal>
+      )}
 
       {selectedProgram && (
         <ProgramModal

@@ -2,6 +2,7 @@ import "./App.css";
 import { lazy, Suspense, useRef, useState, useEffect } from "react";
 import { FaWheelchair } from 'react-icons/fa';
 import FaqBot from "./components/FaqBot";
+import MythVsFactModal from "./components/MythVsFactModal";
 import Navbar from "./Navbar";
 import {
   Hero,
@@ -80,6 +81,7 @@ function HomePage() {
   const [isVolunteerModalOpen, setIsVolunteerModalOpen] = useState(false);
   const [isSponsorModalOpen, setIsSponsorModalOpen] = useState(false);
   const [isFaqBotOpen, setIsFaqBotOpen] = useState(false);
+  const [isGameModalOpen, setIsGameModalOpen] = useState(false);
   const [showAccessibilityMenu, setShowAccessibilityMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [bgSrc, setBgSrc] = useState('/landing-bg-poster.webp');
@@ -286,6 +288,7 @@ function HomePage() {
           scrolled={scrolled}
           language={language}
           openLanguageModal={() => setIsLanguageModalOpen(true)}
+          onOpenGame={() => setIsGameModalOpen(true)}
         />
 
         {/* 1. Hero */}
@@ -356,6 +359,7 @@ function HomePage() {
               <ProgramsSection
                 language={language}
                 onSponsorClick={() => setIsSponsorModalOpen(true)}
+                onOpenGame={() => setIsGameModalOpen(true)}
               />
             </div>
           </section>
@@ -649,6 +653,11 @@ function HomePage() {
           onClose={() => setIsFaqBotOpen(false)}
           language={language}
           reducedMotion={reducedMotion}
+        />
+
+        <MythVsFactModal
+          isOpen={isGameModalOpen}
+          onClose={() => setIsGameModalOpen(false)}
         />
 
         {/* Language Selection Modal */}

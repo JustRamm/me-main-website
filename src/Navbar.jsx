@@ -37,6 +37,7 @@ const Navbar = ({
   scrolled,
   language,
   openLanguageModal,
+  onOpenGame,
 }) => {
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
@@ -282,6 +283,24 @@ const Navbar = ({
           >
             <CalendarPopup language={language} scrolled={scrolled} />
             <NewsletterPopup scrolled={scrolled} />
+            {onOpenGame && (
+              <button
+                type="button"
+                onClick={onOpenGame}
+                title="Play Myth or Fact? (QPR Mini Game)"
+                aria-label="Play Myth or Fact Mini Game"
+                className={`relative h-9 w-9 rounded-lg flex items-center justify-center transition-colors ${
+                  scrolled
+                    ? 'text-[#461711]/80 hover:text-[#ff7612] hover:bg-[#ff7612]/8'
+                    : 'text-white/90 hover:text-[#ffdb5b] hover:bg-white/10'
+                }`}
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.9} d="M6 11h4m-2-2v4m7-1h.01M17 10h.01M7.5 6h9A4.5 4.5 0 0121 10.5v2.2a5.3 5.3 0 01-4.8 5.27 2.5 2.5 0 01-2.37-1.45L13 15h-2l-.83 1.52A2.5 2.5 0 017.8 17.97 5.3 5.3 0 013 12.7V10.5A4.5 4.5 0 017.5 6z" />
+                </svg>
+                <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-[#ff7612]" />
+              </button>
+            )}
             {openLanguageModal && (
               <button
                 type="button"
@@ -517,6 +536,22 @@ const Navbar = ({
                 </svg>
                 <span>{language === 'en' ? 'Newsletter' : 'വാർത്താക്കുറിപ്പ്'}</span>
               </button>
+
+              {onOpenGame && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onOpenGame();
+                  }}
+                  className="flex items-center gap-3 w-full text-left px-4 py-2.5 text-[#461711] rounded-xl font-medium text-sm hover:bg-[#f5efe2]"
+                >
+                  <svg className="w-5 h-5 text-[#ff7612]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 11h4m-2-2v4m7-1h.01M17 10h.01M7.5 6h9A4.5 4.5 0 0121 10.5v2.2a5.3 5.3 0 01-4.8 5.27 2.5 2.5 0 01-2.37-1.45L13 15h-2l-.83 1.52A2.5 2.5 0 017.8 17.97 5.3 5.3 0 013 12.7V10.5A4.5 4.5 0 017.5 6z" />
+                  </svg>
+                  <span>{language === 'en' ? 'Play Myth or Fact? (Game)' : 'മിത്ത് അല്ലെങ്കിൽ സത്യം (ഗെയിം)'}</span>
+                </button>
+              )}
 
               {profileUser && profileRole === 'VOLUNTEER' && (
                 <button

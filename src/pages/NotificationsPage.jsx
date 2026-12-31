@@ -372,9 +372,10 @@ const NotificationsPage = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-4 border-b border-gray-100">
               <div className="flex items-center gap-4">
                 <button
-                  onClick={() => navigate("/volunteer-profile")}
+                  onClick={() => (window.history.length > 1 ? navigate(-1) : navigate("/"))}
                   className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-gray-200 text-[#7A3A00] hover:bg-[#FAF7F2] active:scale-95 transition shadow-sm bg-white"
-                  title="Back to Profile"
+                  title="Go Back"
+                  aria-label="Go Back"
                 >
                   <FaArrowLeft size={14} />
                 </button>
