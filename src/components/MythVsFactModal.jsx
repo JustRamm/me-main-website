@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { FaTimes, FaExternalLinkAlt, FaGamepad } from "react-icons/fa";
 
@@ -7,10 +7,13 @@ const GAME_URL = "https://myth-vs-fact.vercel.app/";
 const MythVsFactModal = ({ isOpen, onClose }) => {
   const [iframeLoaded, setIframeLoaded] = useState(false);
   const [sessionKey, setSessionKey] = useState(() => Date.now());
+  const [dims, setDims] = useState({ width: 0, height: 0 });
+  const containerRef = useRef(null);
 
   useEffect(() => {
     if (!isOpen) {
       setIframeLoaded(false);
+      setDims({ width: 0, height: 0 });
       return;
     }
     setSessionKey(Date.now());
@@ -26,11 +29,32 @@ const MythVsFactModal = ({ isOpen, onClose }) => {
     };
   }, [isOpen, onClose]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const el = containerRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        setDims({
+          width: Math.round(rect.width),
+          height: Math.round(rect.height),
+        });
+      }
+    };
+
+    updateSize();
+    const ro = new ResizeObserver(updateSize);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return createPortal(
     <div
-      className="me-modal-backdrop fixed inset-0 z-[9999] bg-[#2f0f0b]/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5"
+      className="fixed inset-0 z-[9999] bg-[#2f0f0b]/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-5"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -38,7 +62,7 @@ const MythVsFactModal = ({ isOpen, onClose }) => {
       aria-modal="true"
       aria-label="Myth or Fact? QPR Mini Game"
     >
-      <div className="me-modal-panel w-[96vw] max-w-6xl h-[94vh] bg-[#fdfbf5] rounded-[22px] overflow-hidden shadow-2xl border border-[#eadfce] flex flex-col">
+      <div className="w-[96vw] max-w-6xl h-[92dvh] sm:h-[94vh] bg-[#fdfbf5] rounded-[20px] sm:rounded-[22px] overflow-hidden shadow-2xl border border-[#eadfce] flex flex-col">
         {/* Header */}
         <div className="flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 bg-[#461711] text-white shrink-0">
           <div className="flex items-center gap-3 min-w-0">
@@ -77,7 +101,10 @@ const MythVsFactModal = ({ isOpen, onClose }) => {
         </div>
 
         {/* Embedded Game */}
-        <div className="relative flex-1 bg-[#0b3b24] overflow-hidden">
+        <div
+          ref={containerRef}
+          className="relative flex-1 min-h-0 bg-[#0b3b24] overflow-hidden"
+        >
           {!iframeLoaded && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#fdfbf5] z-10">
               <div className="animate-spin rounded-full h-9 w-9 border-2 border-[#ff7612] border-t-transparent" />
@@ -86,13 +113,22 @@ const MythVsFactModal = ({ isOpen, onClose }) => {
               </p>
             </div>
           )}
-          <iframe
-            key={sessionKey}
-            src={`${GAME_URL}?v=${sessionKey}`}
-            title="Myth or Fact? | QPR Mini Game"
-            className="w-[111.11%] h-[111.11%] scale-90 origin-top-left border-0"
-            onLoad={() => setIframeLoaded(true)}
-          />
+          {dims.width > 0 && dims.height > 0 && (
+            <iframe
+              key={sessionKey}
+              src={`${GAME_URL}?v=${sessionKey}`}
+              title="Myth or Fact? | QPR Mini Game"
+              width={dims.width}
+              height={dims.height}
+              style={{
+                width: `${dims.width}px`,
+                height: `${dims.height}px`,
+                border: 0,
+                display: "block",
+              }}
+              onLoad={() => setIframeLoaded(true)}
+            />
+          )}
         </div>
       </div>
     </div>,

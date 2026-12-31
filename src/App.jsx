@@ -82,6 +82,14 @@ function HomePage() {
   const [isSponsorModalOpen, setIsSponsorModalOpen] = useState(false);
   const [isFaqBotOpen, setIsFaqBotOpen] = useState(false);
   const [isGameModalOpen, setIsGameModalOpen] = useState(false);
+
+  const handleOpenGame = () => {
+    if (window.innerWidth < 768) {
+      window.open("https://myth-vs-fact.vercel.app/", "_blank", "noopener,noreferrer");
+    } else {
+      setIsGameModalOpen(true);
+    }
+  };
   const [showAccessibilityMenu, setShowAccessibilityMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [bgSrc, setBgSrc] = useState('/landing-bg-poster.webp');
@@ -288,7 +296,7 @@ function HomePage() {
           scrolled={scrolled}
           language={language}
           openLanguageModal={() => setIsLanguageModalOpen(true)}
-          onOpenGame={() => setIsGameModalOpen(true)}
+          onOpenGame={handleOpenGame}
         />
 
         {/* 1. Hero */}
@@ -359,7 +367,7 @@ function HomePage() {
               <ProgramsSection
                 language={language}
                 onSponsorClick={() => setIsSponsorModalOpen(true)}
-                onOpenGame={() => setIsGameModalOpen(true)}
+                onOpenGame={handleOpenGame}
               />
             </div>
           </section>
